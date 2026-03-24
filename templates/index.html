@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>CricVerse | Next-Gen Cricket Arena</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="./static/css/style.css">
+</head>
+<body>
+    <div class="animated-bg"></div>
+    <div class="cursor"></div>
+    <div class="cursor-follower"></div>
+
+    <header class="header" id="header">
+        <div class="header-content">
+            <div class="logo">
+                <span class="logo-icon">🏏</span>
+                <h1>CricVerse</h1>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section with Enhanced Cinematic Banner -->
+    <section class="hero">
+        <div class="hero-banner">
+            <img src="https://images.unsplash.com/photo-1531415074968-036ba1b575da?w=1600&h=900&fit=crop" alt="Cricket Stadium Atmosphere">
+        </div>
+        <div class="hero-content">
+            <div class="hero-badge">
+                <i class="fas fa-circle" style="color: #ef4444; font-size: 8px;"></i> LIVE CRICKET ACTION · EXCLUSIVE INSIGHTS
+            </div>
+            <h1>Where Legends <br> Are Made</h1>
+            <p>Real-time drama, boundary rattling stats & immersive match centre — redefine your fandom.</p>
+            <div class="hero-buttons">
+                <button class="btn-primary" id="watchNowBtn">
+                    <i class="fas fa-play"></i> Watch Live Hub
+                </button>
+            </div>
+        </div>
+        <div class="floating" style="top: 18%; left: 4%; animation-duration: 8s;">
+            <i class="fas fa-cricket" style="font-size: 55px; opacity: 0.25;"></i>
+        </div>
+        <div class="floating" style="bottom: 12%; right: 6%; animation-duration: 9s; animation-delay: -1s;">
+            <i class="fas fa-trophy" style="font-size: 70px; opacity: 0.2;"></i>
+        </div>
+    </section>
+
+    <main class="container">
+        <div id="liveTab">
+            <div class="section-title">
+                <span>🔥 Trending Matches · Global Pulse</span>
+                <i class="fas fa-waveform" style="color: #3b82f6;"></i>
+            </div>
+            
+            <div class="matches-grid" id="liveMatches">
+                <!-- Match cards injected dynamically from python/jinja but also with enhanced redesign structure -->
+                {% for match in matches %}
+                <div class="match-card" data-match-id="{{ loop.index }}">
+                    <!-- Status badge with live effect -->
+                    <span class="match-status">
+                        {% if match.status == "live" %}
+                            <i class="fas fa-circle" style="color: #ef4444; font-size: 8px; animation: blinkLive 1s infinite;"></i> 
+                            <span style="color:lime; font-weight:700;">● LIVE</span>
+                        {% else %}
+                            <i class="far fa-clock"></i> {{ match.status }}
+                        {% endif %}
+                    </span>
+                    <div class="teams">
+                        <!-- Team 1 -->
+                        <div class="team">
+                            {% if match.teamInfo %}
+                                <img src="{{ match.teamInfo[0].img }}" alt="team-logo" loading="lazy">
+                                <div class="team-name">{{ match.teamInfo[0].shortname }}</div>
+                            {% else %}
+                                <div class="team-name">Team A</div>
+                            {% endif %}
+                            {% if match.score and match.score[0] %}
+                                <div class="team-score">
+                                    {{ match.score[0].r }}/{{ match.score[0].w }}
+                                </div>
+                                <div style="font-size:0.7rem; color:#8ba0bc;">{{ match.score[0].o }} ov</div>
+                            {% else %}
+                                <div class="team-score">--/--</div>
+                            {% endif %}
+                        </div>
+                        <div class="vs">VS</div>
+                        <!-- Team 2 -->
+                        <div class="team">
+                            {% if match.teamInfo and match.teamInfo|length > 1 %}
+                                <img src="{{ match.teamInfo[1].img }}" alt="team-logo" loading="lazy">
+                                <div class="team-name">{{ match.teamInfo[1].shortname }}</div>
+                            {% else %}
+                                <div class="team-name">Team B</div>
+                            {% endif %}
+                            {% if match.score and match.score|length > 1 %}
+                                <div class="team-score">
+                                    {{ match.score[1].r }}/{{ match.score[1].w }}
+                                </div>
+                                <div style="font-size:0.7rem; color:#8ba0bc;">{{ match.score[1].o }} ov</div>
+                            {% else %}
+                                <div class="team-score">--/--</div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    <div class="match-meta">
+                        <p><i class="fas fa-tag"></i> {{ match.name }}</p>
+                        <small><i class="fas fa-baseball-ball"></i> {{ match.matchType }}</small>
+                        <span><i class="fas fa-map-marker-alt"></i> {{ match.venue }}</span>
+                        <span><i class="far fa-calendar-alt"></i> {{ match.date }}</span>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+
+            <!-- Mini Stat Highlights: dynamic pulse of cricket -->
+            <div class="stats-mini">
+                <div><i class="fas fa-chart-line"></i> Today's runs: <strong id="totalRunsAnim">0</strong></div>
+                <div><i class="fas fa-futbol"></i> Wickets: <strong id="totalWicketsAnim">0</strong></div>
+                <div><i class="fas fa-stopwatch"></i> Live matches: <strong id="liveMatchesCount">0</strong></div>
+            </div>
+        </div>
+    </main>
+
+</body>
+<script src="./static/js/script.js"></script>
+</html>
